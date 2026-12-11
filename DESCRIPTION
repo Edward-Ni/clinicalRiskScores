@@ -1,14 +1,29 @@
 Package: clinicalRiskScores
-Title: What the Package Does (One Line, Title Case)
+Title: Clinical Risk and Comorbidity Scores from ICD-Coded Diagnoses
 Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+Authors@R:
+    person("Edward Zhongran", "Ni",
+           email = "zhongran.ni@gmail.com",
+           role = c("aut", "cre"))
+Description: Provides functions for calculating clinical risk and
+    comorbidity scores from International Classification of Diseases
+    (ICD) diagnosis codes. Includes the Hospital Frailty Risk Score
+    (HFRS), Charlson Comorbidity Index, and Elixhauser Comorbidity
+    Score. Supports ICD-10 and ICD-10-AM classification systems,
+    user-defined diagnosis mappings, alternative published scoring
+    weights, and condition-level indicators.
+License: MIT + file LICENSE
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.1.0
-Suggests: 
-    testthat (>= 3.0.0)
+Depends:
+    R (>= 4.1.0)
+Imports:
+    comorbidity,
+    data.table
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
 Config/testthat/edition: 3
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
