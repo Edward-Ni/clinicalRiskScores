@@ -1,6 +1,6 @@
 Package: clinicalRiskScores
 Title: Clinical Risk and Comorbidity Scores from ICD-Coded Diagnoses
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     person("Edward Zhongran", "Ni",
            email = "zhongran.ni@gmail.com",
