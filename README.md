@@ -3,6 +3,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/Edward-Ni/clinicalRiskScores/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Edward-Ni/clinicalRiskScores/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 `clinicalRiskScores` is an R package for calculating clinical risk and
