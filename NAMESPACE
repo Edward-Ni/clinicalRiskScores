@@ -2,8 +2,11 @@
 
 export(calculate_score)
 export(condition_matrix)
+export(hfrs_categories)
+export(hfrs_matrix)
 export(map_diagnoses)
 export(normalise_icd)
+export(score_hfrs)
 export(validate_diagnoses)
 export(validate_mapping)
 export(validate_weights)
