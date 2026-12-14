@@ -29,7 +29,7 @@
 #'
 #' @export
 hfrs_matrix <- function(x, id = "id", code = "code",
-                        mapping = NULL, weights = hfrs_weights) {
+                        mapping = NULL, weights = clinicalRiskScores::hfrs_weights) {
 
   # Validate reference weights
   hfrs_weights_table <- data.frame(
@@ -102,7 +102,7 @@ hfrs_matrix <- function(x, id = "id", code = "code",
 #'
 #' @export
 score_hfrs <- function(x, id = "id", code = "code",
-                       mapping = NULL, weights = hfrs_weights) {
+                       mapping = NULL, weights = clinicalRiskScores::hfrs_weights) {
 
   # Generate binary HFRS diagnosis indicators
   matrix <- hfrs_matrix(

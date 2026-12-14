@@ -9,7 +9,7 @@ hfrs_matrix(
   id = "id",
   code = "code",
   mapping = NULL,
-  weights = hfrs_weights
+  weights = clinicalRiskScores::hfrs_weights
 )
 }
 \arguments{

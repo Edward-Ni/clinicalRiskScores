@@ -17,8 +17,7 @@ Encoding: UTF-8
 Depends:
     R (>= 4.1.0)
 Imports:
-    comorbidity,
-    data.table
+    comorbidity
 Suggests:
     testthat (>= 3.0.0),
     knitr,

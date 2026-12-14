@@ -4,7 +4,13 @@
 \alias{score_hfrs}
 \title{Calculate Hospital Frailty Risk Score}
 \usage{
-score_hfrs(x, id = "id", code = "code", mapping = NULL, weights = hfrs_weights)
+score_hfrs(
+  x,
+  id = "id",
+  code = "code",
+  mapping = NULL,
+  weights = clinicalRiskScores::hfrs_weights
+)
 }
 \arguments{
 \item{x}{A data frame containing long-format ICD diagnoses.}
