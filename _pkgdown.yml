@@ -1,4 +1,67 @@
 url: ~
+
 template:
   bootstrap: 5
+  bootswatch: flatly
 
+navbar:
+  structure:
+    left: [intro, reference, articles]
+    right: [search, github]
+
+  components:
+    intro:
+      text: Get Started
+      href: articles/getting-started.html
+
+    articles:
+      text: Articles
+      menu:
+        - text: Getting Started
+          href: articles/getting-started.html
+        - text: Custom ICD Mappings
+          href: articles/custom-icd-mappings.html
+        - text: Custom Scoring Weights
+          href: articles/custom-scoring-weights.html
+
+reference:
+  - title: Clinical Risk Scores
+    contents:
+      - score_hfrs
+      - score_charlson
+      - score_elixhauser
+      - score_all
+
+  - title: Comorbidity and Diagnosis Indicators
+    contents:
+      - hfrs_matrix
+      - charlson_matrix
+      - elixhauser_matrix
+      - condition_matrix
+
+  - title: ICD Diagnosis Validation and Mapping
+    contents:
+      - normalise_icd
+      - validate_diagnoses
+      - validate_mapping
+      - map_diagnoses
+
+  - title: Scoring and Weights
+    contents:
+      - validate_weights
+      - calculate_score
+      - hfrs_categories
+
+  - title: Reference Datasets
+    contents:
+      - hfrs_weights
+
+articles:
+  - title: Getting Started
+    contents:
+      - getting-started
+
+  - title: Customisation
+    contents:
+      - custom-icd-mappings
+      - custom-scoring-weights
