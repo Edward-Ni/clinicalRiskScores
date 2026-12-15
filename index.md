@@ -4,43 +4,80 @@
 comorbidity scores from International Classification of Diseases (ICD)
 diagnosis codes.
 
-The package currently supports:
+The package currently supports three scoring methods:
 
-- Hospital Frailty Risk Score (HFRS)
-- Charlson Comorbidity Index (CCI)
-- Elixhauser Comorbidity Score (ECI)
+1.  **Hospital Frailty Risk Score (HFRS)**
+2.  **Charlson Comorbidity Index (CCI)**
+3.  **Elixhauser Comorbidity Score (ECS)**
 
-It provides a flexible framework for ICD diagnosis mapping, condition
-classification, and weighted score calculation.
+It provides reusable tools for diagnosis normalisation, custom ICD
+mapping, binary condition indicators, and weighted score calculation.
 
 ## Features
 
-- Calculate HFRS, Charlson, and Elixhauser scores.
-- Support ICD-10 and ICD-10-AM mappings where available.
-- Accept custom ICD diagnosis mappings.
-- Apply alternative published or user-defined scoring weights.
+- Calculate HFRS, Charlson, and Elixhauser scores individually or
+  together.
+- Use supported ICD-10 and ICD-10-AM mapping definitions.
+- Define custom exact-match or prefix-match ICD mappings through the
+  generic mapping engine.
+- Apply established or user-defined scoring weights.
 - Generate binary clinical condition matrices.
-- Preserve individuals without matching diagnoses.
-- Use built-in HFRS reference weights.
-- Calculate multiple scores using a single function.
+- Preserve identifiers without matching diagnoses and assign zero
+  indicators or scores.
+- Access 109 bundled Gilbert HFRS ICD-10 categories and weights.
+
+**Scope:** Built-in Charlson and Elixhauser wrappers use mappings
+provided by the `comorbidity` package. User-defined mapping tables are
+supported by the generic mapping engine and by the HFRS interface; they
+are not yet accepted directly by the Charlson or Elixhauser wrappers.
+ICD-10-AM code validity is not independently checked against an
+edition-specific code list.
 
 ## Installation
 
-The package is currently under development.
+### Current release status
 
-Once published on GitHub, it can be installed using:
+Version **0.1.0** is being prepared for its first CRAN submission. **It
+is not yet available from CRAN.** Install the development version from
+GitHub for now.
+
+### Install the development version from GitHub using pak
 
 ``` r
 
-# install.packages("pak")
-pak::pak("YOUR_USERNAME/clinicalRiskScores")
+install.packages("pak")
+pak::pak("Edward-Ni/clinicalRiskScores")
 ```
 
-Replace `YOUR_USERNAME` with the GitHub repository owner.
+### Alternative GitHub installation using remotes
+
+``` r
+
+install.packages("remotes")
+remotes::install_github("Edward-Ni/clinicalRiskScores")
+```
+
+### Install from CRAN (after acceptance)
+
+Once `clinicalRiskScores` is published on CRAN, users will be able to
+run:
+
+``` r
+
+install.packages("clinicalRiskScores")
+```
+
+Alternatively, using `pak` with the CRAN package name:
+
+``` r
+
+pak::pak("clinicalRiskScores")
+```
+
+These two CRAN installation commands are **future options**, not
+currently available installation methods.
 
 ## Getting started
-
-Load the package:
 
 ``` r
 
@@ -50,7 +87,8 @@ library(clinicalRiskScores)
 ### Prepare diagnosis data
 
 The package accepts long-format diagnosis data containing an identifier
-and an ICD diagnosis code.
+and an ICD diagnosis code. Each identifier may have multiple diagnosis
+records.
 
 ``` r
 
@@ -60,23 +98,19 @@ diagnoses <- data.frame(
 )
 ```
 
-Each individual may have multiple diagnosis records.
+The examples use synthetic diagnosis data and do not represent real
+patients.
 
-### Calculate all clinical scores
+### Calculate all three scores
 
 ``` r
 
 results <- score_all(diagnoses)
-
 print(results)
 ```
 
-The output contains:
-
-- `id`
-- `HFRS`
-- `CHARLSON`
-- `ELIXHAUSER`
+The output contains `id`, `HFRS`, `CHARLSON`, and `ELIXHAUSER`. Each
+identifier appears once.
 
 ## Hospital Frailty Risk Score
 
@@ -87,49 +121,54 @@ Calculate HFRS using the bundled Gilbert weights:
 hfrs <- score_hfrs(diagnoses)
 ```
 
-Generate binary HFRS diagnosis indicators:
+Generate binary HFRS category indicators:
 
 ``` r
 
 hfrs_indicators <- hfrs_matrix(diagnoses)
 ```
 
-Classify HFRS scores:
+Classify scores:
 
 ``` r
 
 hfrs$HFRS_CATEGORY <- hfrs_categories(hfrs$HFRS)
 ```
 
-The risk categories are:
+| Category     | HFRS score         |
+|--------------|--------------------|
+| Low          | \< 5               |
+| Intermediate | 5 to 15, inclusive |
+| High         | \> 15              |
 
-| Category     | HFRS    |
-|--------------|---------|
-| Low          | \< 5    |
-| Intermediate | 5 to 15 |
-| High         | \> 15   |
+Each three-character HFRS ICD category contributes its weight at most
+once per identifier.
 
 ## Charlson Comorbidity Index
 
-Calculate the Charlson Comorbidity Index using Quan’s revised weights:
+Calculate the Charlson score using the Australian ICD-10 modification
+and revised Quan weights:
 
 ``` r
 
 charlson <- score_charlson(
   diagnoses,
   map = "charlson_icd10_am",
-  weights = "quan"
+  weights = "quan",
+  assign0 = TRUE
 )
 ```
 
-Generate Charlson condition indicators:
+Generate Charlson indicators:
 
 ``` r
 
 charlson_indicators <- charlson_matrix(diagnoses)
 ```
 
-Alternative built-in weights include `"charlson"`.
+The alternative built-in weighting method is `weights = "charlson"` for
+the original Charlson weights. The `assign0` option applies relevant
+severity hierarchies.
 
 ## Elixhauser Comorbidity Score
 
@@ -140,22 +179,25 @@ Calculate the Elixhauser score using van Walraven weights:
 elixhauser <- score_elixhauser(
   diagnoses,
   map = "elixhauser_icd10_quan",
-  weights = "vw"
+  weights = "vw",
+  assign0 = TRUE
 )
 ```
 
-Generate Elixhauser condition indicators:
+Generate Elixhauser indicators:
 
 ``` r
 
 elixhauser_indicators <- elixhauser_matrix(diagnoses)
 ```
 
-Alternative built-in weights include `"swiss"`.
+The alternative built-in weighting method is `weights = "swiss"`. Some
+weighting systems assign negative weights.
 
 ## Custom ICD mappings
 
-The package supports user-defined diagnosis mappings.
+Define a mapping table with `code`, `condition`, and `match_type`
+columns:
 
 ``` r
 
@@ -164,39 +206,28 @@ custom_mapping <- data.frame(
   condition = c("heart_failure", "diabetes"),
   match_type = c("prefix", "exact")
 )
-```
 
-Validate the mapping:
-
-``` r
-
-validate_mapping(custom_mapping)
-```
-
-Map diagnoses to conditions:
-
-``` r
+validated_mapping <- validate_mapping(custom_mapping)
 
 matches <- map_diagnoses(
   diagnoses,
-  mapping = custom_mapping
+  mapping = validated_mapping
 )
-```
-
-Generate condition indicators:
-
-``` r
 
 indicators <- condition_matrix(
   x = matches,
   ids = unique(diagnoses$id),
-  conditions = unique(custom_mapping$condition)
+  conditions = unique(validated_mapping$condition)
 )
 ```
 
+These are illustrative definitions, not a complete validated comorbidity
+classification. Prefix rules should be selected according to the
+intended ICD classification and edition.
+
 ## Custom scoring weights
 
-Researchers can supply their own condition weights.
+Define a complete weight table for the condition columns:
 
 ``` r
 
@@ -204,11 +235,6 @@ custom_weights <- data.frame(
   condition = c("heart_failure", "diabetes"),
   weight = c(2, 1)
 )
-```
-
-Calculate weighted scores:
-
-``` r
 
 custom_scores <- calculate_score(
   x = indicators,
@@ -217,38 +243,56 @@ custom_scores <- calculate_score(
 )
 ```
 
-The weights above are illustrative and are not intended to represent a
-published clinical scoring method.
+These weights are illustrative, not published clinical weights.
+[`calculate_score()`](https://Edward-Ni.github.io/clinicalRiskScores/reference/calculate_score.md)
+requires a weight for every condition column and accepts positive,
+negative, and zero values.
 
 ## Reference data
 
-The package includes the Gilbert HFRS reference weights.
+The package includes Gilbert HFRS reference weights for 109
+three-character ICD-10 categories:
 
 ``` r
 
 data("hfrs_weights", package = "clinicalRiskScores")
-
 head(hfrs_weights)
 ```
 
-The dataset contains 109 ICD-10 categories and their corresponding HFRS
-weights.
+The dataset contains `icd_code`, `icd_desc`, and `weight` columns. Its
+provenance and suitability for the intended coding system should be
+reviewed before research use.
 
 ## Documentation
 
-A full documentation website will be available through GitHub Pages
-after publication.
+The documentation website is live at:
+
+[clinicalRiskScores
+documentation](https://edward-ni.github.io/clinicalRiskScores/)
+
+The website provides function reference pages and tutorials:
+
+- [Getting
+  Started](https://edward-ni.github.io/clinicalRiskScores/articles/getting-started.html)
+- [Custom ICD Diagnosis
+  Mappings](https://edward-ni.github.io/clinicalRiskScores/articles/custom-icd-mappings.html)
+- [Custom Clinical Scoring
+  Weights](https://edward-ni.github.io/clinicalRiskScores/articles/custom-scoring-weights.html)
 
 ## Development
 
-The package is under active development.
+The package is maintained at
+[Edward-Ni/clinicalRiskScores](https://github.com/Edward-Ni/clinicalRiskScores).
 
-Current development includes:
+Development uses:
 
-- Automated tests using `testthat`.
-- Function documentation using `roxygen2`.
-- Package checks using `R CMD check`.
-- Website generation using `pkgdown`.
+- `testthat` for automated tests.
+- `roxygen2` for function and dataset documentation.
+- `R CMD check` for package validation.
+- GitHub Actions for cross-platform checks and `pkgdown` deployment.
+
+Version **0.1.0** is a pre-CRAN release candidate. CRAN availability
+will be updated here after acceptance.
 
 ## References
 
@@ -273,4 +317,4 @@ for hospital death using administrative data. *Medical Care*, 47(6),
 
 ## License
 
-MIT License.
+MIT License. See `LICENSE.md`.

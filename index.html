@@ -59,87 +59,102 @@
 <!-- badges: start -->
 
 <p><code>clinicalRiskScores</code> is an R package for calculating clinical risk and comorbidity scores from International Classification of Diseases (ICD) diagnosis codes.</p>
-<p>The package currently supports:</p>
-<ul>
-<li>Hospital Frailty Risk Score (HFRS)</li>
-<li>Charlson Comorbidity Index (CCI)</li>
-<li>Elixhauser Comorbidity Score (ECI)</li>
-</ul>
-<p>It provides a flexible framework for ICD diagnosis mapping, condition classification, and weighted score calculation.</p>
+<p>The package currently supports three scoring methods:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Hospital Frailty Risk Score (HFRS)</strong></li>
+<li><strong>Charlson Comorbidity Index (CCI)</strong></li>
+<li><strong>Elixhauser Comorbidity Score (ECS)</strong></li>
+</ol>
+<p>It provides reusable tools for diagnosis normalisation, custom ICD mapping, binary condition indicators, and weighted score calculation.</p>
 <div class="section level2">
 <h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
 </h2>
 <ul>
-<li>Calculate HFRS, Charlson, and Elixhauser scores.</li>
-<li>Support ICD-10 and ICD-10-AM mappings where available.</li>
-<li>Accept custom ICD diagnosis mappings.</li>
-<li>Apply alternative published or user-defined scoring weights.</li>
+<li>Calculate HFRS, Charlson, and Elixhauser scores individually or together.</li>
+<li>Use supported ICD-10 and ICD-10-AM mapping definitions.</li>
+<li>Define custom exact-match or prefix-match ICD mappings through the generic mapping engine.</li>
+<li>Apply established or user-defined scoring weights.</li>
 <li>Generate binary clinical condition matrices.</li>
-<li>Preserve individuals without matching diagnoses.</li>
-<li>Use built-in HFRS reference weights.</li>
-<li>Calculate multiple scores using a single function.</li>
+<li>Preserve identifiers without matching diagnoses and assign zero indicators or scores.</li>
+<li>Access 109 bundled Gilbert HFRS ICD-10 categories and weights.</li>
 </ul>
+<p><strong>Scope:</strong> Built-in Charlson and Elixhauser wrappers use mappings provided by the <code>comorbidity</code> package. User-defined mapping tables are supported by the generic mapping engine and by the HFRS interface; they are not yet accepted directly by the Charlson or Elixhauser wrappers. ICD-10-AM code validity is not independently checked against an edition-specific code list.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>The package is currently under development.</p>
-<p>Once published on GitHub, it can be installed using:</p>
+<div class="section level3">
+<h3 id="current-release-status">Current release status<a class="anchor" aria-label="anchor" href="#current-release-status"></a>
+</h3>
+<p>Version <strong>0.1.0</strong> is being prepared for its first CRAN submission. <strong>It is not yet available from CRAN.</strong> Install the development version from GitHub for now.</p>
+</div>
+<div class="section level3">
+<h3 id="install-the-development-version-from-github-using-pak">Install the development version from GitHub using pak<a class="anchor" aria-label="anchor" href="#install-the-development-version-from-github-using-pak"></a>
+</h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"YOUR_USERNAME/clinicalRiskScores"</span><span class="op">)</span></span></code></pre></div>
-<p>Replace <code>YOUR_USERNAME</code> with the GitHub repository owner.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Edward-Ni/clinicalRiskScores"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="alternative-github-installation-using-remotes">Alternative GitHub installation using remotes<a class="anchor" aria-label="anchor" href="#alternative-github-installation-using-remotes"></a>
+</h3>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Edward-Ni/clinicalRiskScores"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="install-from-cran-after-acceptance">Install from CRAN (after acceptance)<a class="anchor" aria-label="anchor" href="#install-from-cran-after-acceptance"></a>
+</h3>
+<p>Once <code>clinicalRiskScores</code> is published on CRAN, users will be able to run:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"clinicalRiskScores"</span><span class="op">)</span></span></code></pre></div>
+<p>Alternatively, using <code>pak</code> with the CRAN package name:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"clinicalRiskScores"</span><span class="op">)</span></span></code></pre></div>
+<p>These two CRAN installation commands are <strong>future options</strong>, not currently available installation methods.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
 </h2>
-<p>Load the package:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Edward-Ni/clinicalRiskScores" class="external-link">clinicalRiskScores</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="prepare-diagnosis-data">Prepare diagnosis data<a class="anchor" aria-label="anchor" href="#prepare-diagnosis-data"></a>
 </h3>
-<p>The package accepts long-format diagnosis data containing an identifier and an ICD diagnosis code.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The package accepts long-format diagnosis data containing an identifier and an ICD diagnosis code. Each identifier may have multiple diagnosis records.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">diagnoses</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"P001"</span>, <span class="st">"P001"</span>, <span class="st">"P002"</span>, <span class="st">"P003"</span><span class="op">)</span>,</span>
 <span>  code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"F000"</span>, <span class="st">"I500"</span>, <span class="st">"E119"</span>, <span class="cn">NA_character_</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Each individual may have multiple diagnosis records.</p>
+<p>The examples use synthetic diagnosis data and do not represent real patients.</p>
 </div>
 <div class="section level3">
-<h3 id="calculate-all-clinical-scores">Calculate all clinical scores<a class="anchor" aria-label="anchor" href="#calculate-all-clinical-scores"></a>
+<h3 id="calculate-all-three-scores">Calculate all three scores<a class="anchor" aria-label="anchor" href="#calculate-all-three-scores"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/score_all.html">score_all</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">)</span></span>
-<span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span></code></pre></div>
-<p>The output contains:</p>
-<ul>
-<li><code>id</code></li>
-<li><code>HFRS</code></li>
-<li><code>CHARLSON</code></li>
-<li><code>ELIXHAUSER</code></li>
-</ul>
+<p>The output contains <code>id</code>, <code>HFRS</code>, <code>CHARLSON</code>, and <code>ELIXHAUSER</code>. Each identifier appears once.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="hospital-frailty-risk-score">Hospital Frailty Risk Score<a class="anchor" aria-label="anchor" href="#hospital-frailty-risk-score"></a>
 </h2>
 <p>Calculate HFRS using the bundled Gilbert weights:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hfrs</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/score_hfrs.html">score_hfrs</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">)</span></span></code></pre></div>
-<p>Generate binary HFRS diagnosis indicators:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>Generate binary HFRS category indicators:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hfrs_indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hfrs_matrix.html">hfrs_matrix</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">)</span></span></code></pre></div>
-<p>Classify HFRS scores:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>Classify scores:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hfrs</span><span class="op">$</span><span class="va">HFRS_CATEGORY</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hfrs_categories.html">hfrs_categories</a></span><span class="op">(</span><span class="va">hfrs</span><span class="op">$</span><span class="va">HFRS</span><span class="op">)</span></span></code></pre></div>
-<p>The risk categories are:</p>
 <table class="table">
 <thead><tr>
 <th>Category</th>
-<th>HFRS</th>
+<th>HFRS score</th>
 </tr></thead>
 <tbody>
 <tr>
@@ -148,7 +163,7 @@
 </tr>
 <tr>
 <td>Intermediate</td>
-<td>5 to 15</td>
+<td>5 to 15, inclusive</td>
 </tr>
 <tr>
 <td>High</td>
@@ -156,108 +171,118 @@
 </tr>
 </tbody>
 </table>
+<p>Each three-character HFRS ICD category contributes its weight at most once per identifier.</p>
 </div>
 <div class="section level2">
 <h2 id="charlson-comorbidity-index">Charlson Comorbidity Index<a class="anchor" aria-label="anchor" href="#charlson-comorbidity-index"></a>
 </h2>
-<p>Calculate the Charlson Comorbidity Index using Quan’s revised weights:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Calculate the Charlson score using the Australian ICD-10 modification and revised Quan weights:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">charlson</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/score_charlson.html">score_charlson</a></span><span class="op">(</span></span>
 <span>  <span class="va">diagnoses</span>,</span>
 <span>  map <span class="op">=</span> <span class="st">"charlson_icd10_am"</span>,</span>
-<span>  weights <span class="op">=</span> <span class="st">"quan"</span></span>
+<span>  weights <span class="op">=</span> <span class="st">"quan"</span>,</span>
+<span>  assign0 <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Generate Charlson condition indicators:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p>Generate Charlson indicators:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">charlson_indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/charlson_matrix.html">charlson_matrix</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">)</span></span></code></pre></div>
-<p>Alternative built-in weights include <code>"charlson"</code>.</p>
+<p>The alternative built-in weighting method is <code>weights = "charlson"</code> for the original Charlson weights. The <code>assign0</code> option applies relevant severity hierarchies.</p>
 </div>
 <div class="section level2">
 <h2 id="elixhauser-comorbidity-score">Elixhauser Comorbidity Score<a class="anchor" aria-label="anchor" href="#elixhauser-comorbidity-score"></a>
 </h2>
 <p>Calculate the Elixhauser score using van Walraven weights:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">elixhauser</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/score_elixhauser.html">score_elixhauser</a></span><span class="op">(</span></span>
 <span>  <span class="va">diagnoses</span>,</span>
 <span>  map <span class="op">=</span> <span class="st">"elixhauser_icd10_quan"</span>,</span>
-<span>  weights <span class="op">=</span> <span class="st">"vw"</span></span>
+<span>  weights <span class="op">=</span> <span class="st">"vw"</span>,</span>
+<span>  assign0 <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Generate Elixhauser condition indicators:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>Generate Elixhauser indicators:</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">elixhauser_indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/elixhauser_matrix.html">elixhauser_matrix</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">)</span></span></code></pre></div>
-<p>Alternative built-in weights include <code>"swiss"</code>.</p>
+<p>The alternative built-in weighting method is <code>weights = "swiss"</code>. Some weighting systems assign negative weights.</p>
 </div>
 <div class="section level2">
 <h2 id="custom-icd-mappings">Custom ICD mappings<a class="anchor" aria-label="anchor" href="#custom-icd-mappings"></a>
 </h2>
-<p>The package supports user-defined diagnosis mappings.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p>Define a mapping table with <code>code</code>, <code>condition</code>, and <code>match_type</code> columns:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">custom_mapping</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"I50"</span>, <span class="st">"E119"</span><span class="op">)</span>,</span>
 <span>  condition <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"heart_failure"</span>, <span class="st">"diabetes"</span><span class="op">)</span>,</span>
 <span>  match_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prefix"</span>, <span class="st">"exact"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>Validate the mapping:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/validate_mapping.html">validate_mapping</a></span><span class="op">(</span><span class="va">custom_mapping</span><span class="op">)</span></span></code></pre></div>
-<p>Map diagnoses to conditions:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">matches</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/map_diagnoses.html">map_diagnoses</a></span><span class="op">(</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">validated_mapping</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/validate_mapping.html">validate_mapping</a></span><span class="op">(</span><span class="va">custom_mapping</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">matches</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/map_diagnoses.html">map_diagnoses</a></span><span class="op">(</span></span>
 <span>  <span class="va">diagnoses</span>,</span>
-<span>  mapping <span class="op">=</span> <span class="va">custom_mapping</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>Generate condition indicators:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/condition_matrix.html">condition_matrix</a></span><span class="op">(</span></span>
+<span>  mapping <span class="op">=</span> <span class="va">validated_mapping</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/condition_matrix.html">condition_matrix</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">matches</span>,</span>
 <span>  ids <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">diagnoses</span><span class="op">$</span><span class="va">id</span><span class="op">)</span>,</span>
-<span>  conditions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">custom_mapping</span><span class="op">$</span><span class="va">condition</span><span class="op">)</span></span>
+<span>  conditions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">validated_mapping</span><span class="op">$</span><span class="va">condition</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>These are illustrative definitions, not a complete validated comorbidity classification. Prefix rules should be selected according to the intended ICD classification and edition.</p>
 </div>
 <div class="section level2">
 <h2 id="custom-scoring-weights">Custom scoring weights<a class="anchor" aria-label="anchor" href="#custom-scoring-weights"></a>
 </h2>
-<p>Researchers can supply their own condition weights.</p>
+<p>Define a complete weight table for the condition columns:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">custom_weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  condition <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"heart_failure"</span>, <span class="st">"diabetes"</span><span class="op">)</span>,</span>
 <span>  weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>Calculate weighted scores:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">custom_scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate_score.html">calculate_score</a></span><span class="op">(</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">custom_scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/calculate_score.html">calculate_score</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">indicators</span>,</span>
 <span>  weights <span class="op">=</span> <span class="va">custom_weights</span>,</span>
 <span>  score_name <span class="op">=</span> <span class="st">"CUSTOM_SCORE"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>The weights above are illustrative and are not intended to represent a published clinical scoring method.</p>
+<p>These weights are illustrative, not published clinical weights. <code><a href="reference/calculate_score.html">calculate_score()</a></code> requires a weight for every condition column and accepts positive, negative, and zero values.</p>
 </div>
 <div class="section level2">
 <h2 id="reference-data">Reference data<a class="anchor" aria-label="anchor" href="#reference-data"></a>
 </h2>
-<p>The package includes the Gilbert HFRS reference weights.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<p>The package includes Gilbert HFRS reference weights for 109 three-character ICD-10 categories:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"hfrs_weights"</span>, package <span class="op">=</span> <span class="st">"clinicalRiskScores"</span><span class="op">)</span></span>
-<span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">hfrs_weights</span><span class="op">)</span></span></code></pre></div>
-<p>The dataset contains 109 ICD-10 categories and their corresponding HFRS weights.</p>
+<p>The dataset contains <code>icd_code</code>, <code>icd_desc</code>, and <code>weight</code> columns. Its provenance and suitability for the intended coding system should be reviewed before research use.</p>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<p>A full documentation website will be available through GitHub Pages after publication.</p>
+<p>The documentation website is live at:</p>
+<p><a href="https://edward-ni.github.io/clinicalRiskScores/" class="external-link">clinicalRiskScores documentation</a></p>
+<p>The website provides function reference pages and tutorials:</p>
+<ul>
+<li><a href="https://edward-ni.github.io/clinicalRiskScores/articles/getting-started.html" class="external-link">Getting Started</a></li>
+<li><a href="https://edward-ni.github.io/clinicalRiskScores/articles/custom-icd-mappings.html" class="external-link">Custom ICD Diagnosis Mappings</a></li>
+<li><a href="https://edward-ni.github.io/clinicalRiskScores/articles/custom-scoring-weights.html" class="external-link">Custom Clinical Scoring Weights</a></li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="development">Development<a class="anchor" aria-label="anchor" href="#development"></a>
 </h2>
-<p>The package is under active development.</p>
-<p>Current development includes:</p>
+<p>The package is maintained at <a href="https://github.com/Edward-Ni/clinicalRiskScores" class="external-link">Edward-Ni/clinicalRiskScores</a>.</p>
+<p>Development uses:</p>
 <ul>
-<li>Automated tests using <code>testthat</code>.</li>
-<li>Function documentation using <code>roxygen2</code>.</li>
-<li>Package checks using <code>R CMD check</code>.</li>
-<li>Website generation using <code>pkgdown</code>.</li>
+<li>
+<code>testthat</code> for automated tests.</li>
+<li>
+<code>roxygen2</code> for function and dataset documentation.</li>
+<li>
+<code>R CMD check</code> for package validation.</li>
+<li>GitHub Actions for cross-platform checks and <code>pkgdown</code> deployment.</li>
 </ul>
+<p>Version <strong>0.1.0</strong> is a pre-CRAN release candidate. CRAN availability will be updated here after acceptance.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
@@ -270,7 +295,7 @@
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>MIT License.</p>
+<p>MIT License. See <code>LICENSE.md</code>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
