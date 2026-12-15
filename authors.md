@@ -10,13 +10,13 @@ Source:
 [`DESCRIPTION`](https://github.com/Edward-Ni/clinicalRiskScores/blob/master/DESCRIPTION)
 
 Ni E (2026). *clinicalRiskScores: Clinical Risk and Comorbidity Scores
-from ICD-Coded Diagnoses*. R package version 0.0.0.9000,
+from ICD-Coded Diagnoses*. R package version 0.1.0,
 <https://github.com/Edward-Ni/clinicalRiskScores>.
 
     @Manual{,
       title = {clinicalRiskScores: Clinical Risk and Comorbidity Scores from ICD-Coded Diagnoses},
       author = {Edward Zhongran Ni},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://github.com/Edward-Ni/clinicalRiskScores},
     }
