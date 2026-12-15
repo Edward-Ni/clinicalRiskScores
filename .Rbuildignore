@@ -8,3 +8,6 @@
 ^README\.Rmd$
 ^README\.html$
 ^\.github$
+^doc$
+^Meta$
+^cran-comments\.md$
