@@ -21,7 +21,8 @@ Imports:
 Suggests:
     testthat (>= 3.0.0),
     knitr,
-    rmarkdown
+    rmarkdown,
+    spelling
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
@@ -29,3 +30,4 @@ Config/roxygen2/version: 8.1.1
 LazyData: true
 URL: https://github.com/Edward-Ni/clinicalRiskScores
 BugReports: https://github.com/Edward-Ni/clinicalRiskScores/issues
+Language: en-US
